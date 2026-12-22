@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cosmetics Challenge | SOTW 19</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --teal: #0f766e;
+      --teal-dark: #115e59;
+      --teal-light: #f0fdfa;
+      --teal-border: #ccfbf1;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px 14px 40px;
+      line-height: 1.5;
+    }
+
+    .wrapper {
+      max-width: 600px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 22px 20px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      border-top: 5px solid var(--teal);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--teal);
+    }
+
+    .sotw-badge {
+      background: var(--teal);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+
+    .track-pill {
+      display: inline-block;
+      background: var(--teal-light);
+      color: var(--teal-dark);
+      border: 1px solid var(--teal-border);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 1.55rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .intro-desc {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .q-card {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+      border: 1px solid var(--border);
+    }
+
+    .q-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--teal);
+      margin-bottom: 8px;
+    }
+
+    .q-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .opt-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .opt-label:hover {
+      border-color: var(--teal);
+      background: var(--teal-light);
+    }
+
+    .opt-label input[type="radio"] {
+      accent-color: var(--teal);
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .explanation {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      background: #f8fafc;
+      border-left: 3px solid var(--teal);
+      color: var(--muted);
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 13px 18px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      text-align: center;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: var(--teal);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--teal-dark);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    /* Result Card */
+    .result-card {
+      display: none;
+    }
+
+    .result-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .result-header h2 {
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    .result-score {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--teal);
+    }
+
+    .result-box {
+      background: #f1f5f9;
+      border-right: 4px solid var(--teal);
+      border-radius: 14px;
+      padding: 16px;
+      font-size: 0.95rem;
+      color: var(--text);
+      margin-bottom: 18px;
+      line-height: 1.6;
+    }
+
+    .result-badge-title {
+      font-weight: 700;
+      color: var(--teal-dark);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .result-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <!-- Header Card -->
+    <div class="card">
+      <div class="header-top">
+        <span class="brand">EPSF Al-Azhar Assiut</span>
+        <span class="sotw-badge">SOTW 19</span>
+      </div>
+      <div class="track-pill">Science. Formulation. Beauty.</div>
+      <h1>Cosmetics (Formulation Science)</h1>
+      <p class="intro-desc">
+        Test your formulation knowledge with 5 quick questions before the event!
+      </p>
+    </div>
+
+    <!-- Questions Form -->
+    <form id="quizForm" class="wrapper" style="gap: 16px; margin: 0;">
+      <div id="questionsContainer" style="display: flex; flex-direction: column; gap: 16px;"></div>
+
+      <div class="actions">
+        <button type="submit" class="btn btn-primary">Submit Quiz</button>
+        <button type="button" class="btn btn-secondary" onclick="resetQuiz()">Reset</button>
+      </div>
+    </form>
+
+    <!-- Results Card -->
+    <div class="card result-card" id="resultCard">
+      <div class="result-header">
+        <h2>Your Results</h2>
+        <div class="result-score" id="scoreText">0 / 5</div>
+      </div>
+
+      <div class="result-box">
+        <span class="result-badge-title" id="badgeTitle"></span>
+        <span id="resultMessage"></span>
+      </div>
+
+      <div class="result-btns">
+        <a href="https://forms.gle/rUKEGt4WeviLL2xV6" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          Register Now (Google Form)
+        </a>
+        <button type="button" class="btn btn-secondary" onclick="resetQuiz()">
+          Try Again
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        q: "Which ingredient helps mix oil and water together in a cream?",
+        options: ["Preservative", "Emulsifier", "Perfume"],
+        correct: 1,
+        exp: "Without an emulsifier, oil and water would separate."
+      },
+      {
+        q: "What does SPF mainly measure in sunscreen?",
+        options: ["Protection from UVB rays", "Protection from dust", "How long it smells good"],
+        correct: 0,
+        exp: "SPF measures protection against UVB rays, which cause sunburn."
+      },
+      {
+        q: "Why are preservatives added to cosmetic products?",
+        options: ["To add more foam", "To prevent bacteria and mold growth", "To change the color"],
+        correct: 1,
+        exp: "Preservatives keep water-based products safe to use during their shelf life."
+      },
+      {
+        q: "Which famous ingredient is known for holding a lot of water to hydrate the skin?",
+        options: ["Hyaluronic Acid", "Acetone", "Alcohol"],
+        correct: 0,
+        exp: "Hyaluronic Acid is a powerful humectant that attracts and locks in moisture."
+      },
+      {
+        q: "Which test checks if a cosmetic product stays safe and unchanged over time?",
+        options: ["Price Test", "Stability Test", "Ad Test"],
+        correct: 1,
+        exp: "Stability testing ensures the color, smell, and texture stay consistent."
+      }
+    ];
+
+    const container = document.getElementById("questionsContainer");
+
+    function renderQuestions() {
+      container.innerHTML = "";
+      questions.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "q-card";
+        const optionsHtml = item.options
+          .map(
+            (opt, oIdx) => `
+            <label class="opt-label">
+              <input type="radio" name="q${idx}" value="${oIdx}" required />
+              <span>${opt}</span>
+            </label>`
+          )
+          .join("");
+
+        card.innerHTML = `
+          <div class="q-label">Question ${idx + 1} of ${questions.length}</div>
+          <div class="q-title">${item.q}</div>
+          <div class="options-list">${optionsHtml}</div>
+          <div class="explanation" id="exp${idx}">
+            <strong>Explanation:</strong> ${item.exp}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    renderQuestions();
+
+    document.getElementById("quizForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      let score = 0;
+
+      questions.forEach((item, idx) => {
+        const selected = document.querySelector(`input[name="q${idx}"]:checked`);
+        if (selected && parseInt(selected.value, 10) === item.correct) {
+          score++;
+        }
+        document.getElementById(`exp${idx}`).style.display = "block";
+      });
+
+      const scoreText = document.getElementById("scoreText");
+      const badgeTitle = document.getElementById("badgeTitle");
+      const resultMessage = document.getElementById("resultMessage");
+      const resultCard = document.getElementById("resultCard");
+
+      scoreText.textContent = `${score} / 5`;
+
+      if (score <= 2) {
+        badgeTitle.textContent = "Rising Explorer ✨";
+        resultMessage.textContent =
+          "The world of Cosmetics is bigger than you think! ✨ Start from zero with the SOTW LMS and master the science of beauty.";
+      } else if (score <= 4) {
+        badgeTitle.textContent = "Track Achiever 💧";
+        resultMessage.textContent =
+          "Nice work! 💧 Complete your picture in the SOTW LMS before the offline event.";
+      } else {
+        badgeTitle.textContent = "SOTW Champion 🔥";
+        resultMessage.textContent =
+          "Formulation pro! 🔥 Join the SOTW LMS now to chat with our Chatbot Mentor and speakers.";
+      }
+
+      resultCard.style.display = "block";
+      resultCard.scrollIntoView({ behavior: "smooth" });
+    });
+
+    function resetQuiz() {
+      document.getElementById("quizForm").reset();
+      document.getElementById("resultCard").style.display = "none";
+      questions.forEach((_, idx) => {
+        document.getElementById(`exp${idx}`).style.display = "none";
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  </script>
+</body>
+</html>
